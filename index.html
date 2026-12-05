@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9C%88%3C/text%3E%3C/svg%3E" />
+  <title>Universal Flight Game</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <canvas id="hud"></canvas>
+  <div id="loading">Loading…</div>
+  <div id="menu" class="hidden">
+    <div class="panel">
+      <h1>Universal Flight Game</h1>
+      <p class="sub">Prototype v0.1</p>
+      <label>Aircraft <select id="sel-aircraft"></select></label>
+      <label>Mode <select id="sel-mode"></select></label>
+      <p id="mode-desc" class="desc"></p>
+      <label>Start <select id="sel-spawn">
+        <option value="runway">On the runway</option>
+        <option value="air">In the air</option>
+      </select></label>
+      <label>Graphics <select id="sel-quality">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select></label>
+      <label class="chk"><input type="checkbox" id="chk-invert" /> Invert pitch (W pulls up)</label>
+      <label class="chk"><input type="checkbox" id="chk-sound" checked /> Sound</label>
+      <div class="buttons">
+        <button id="btn-start">Fly</button>
+        <button id="btn-resume" class="hidden">Resume</button>
+      </div>
+      <details>
+        <summary>Controls</summary>
+        <table class="keys">
+          <tr><td>W / S or ↑ / ↓</td><td>Pitch (S pulls up)</td></tr>
+          <tr><td>A / D or ← / →</td><td>Roll</td></tr>
+          <tr><td>Q / E</td><td>Yaw (rudder, nose wheel)</td></tr>
+          <tr><td>R / F</td><td>Throttle up / down (above 90% = afterburner)</td></tr>
+          <tr><td>Space</td><td>Gun</td></tr>
+          <tr><td>V</td><td>Fire missile (needs lock)</td></tr>
+          <tr><td>X</td><td>Drop bomb</td></tr>
+          <tr><td>T</td><td>Next target</td></tr>
+          <tr><td>G</td><td>Landing gear</td></tr>
+          <tr><td>B</td><td>Air brake / wheel brakes</td></tr>
+          <tr><td>C</td><td>Change camera</td></tr>
+          <tr><td>Mouse drag</td><td>Look around (orbit camera)</td></tr>
+          <tr><td>K</td><td>Respawn</td></tr>
+          <tr><td>Esc</td><td>Pause / menu</td></tr>
+          <tr><td>Gamepad</td><td>Left stick fly, triggers throttle, bumpers yaw, A missile, X gun, B bomb, Y camera, D-pad ↓ gear</td></tr>
+        </table>
+      </details>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
